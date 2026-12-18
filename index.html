@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>면세사업자 사업장현황신고 대조 검증기 — 장부·홈택스 자동 대사</title>
+<meta name="description" content="2026년 귀속 면세사업자 사업장현황신고(2027-02-10 마감). 자체 매출·매입 장부 CSV/XLSX와 홈택스 신용카드·현금영수증·전자계산서 자료를 브라우저에서 대조해 차액 원인·누락 의심·가산세 위험과 별지 제19호서식 신고서 초안까지 정리합니다. 서버 전송 0건.">
+<meta name="keywords" content="사업장현황신고, 면세사업자 사업장현황신고, 사업장현황신고 대조, 홈택스 신용카드 매출, 현금영수증 매출, 전자계산서 합계표, 별지 제19호서식, 계산서합계표 가산세, 수입금액 검토표, 병의원 사업장현황신고, 한의원 사업장현황신고, 학원 사업장현황신고, 2027년 2월 10일">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="author" content="Looda Tools">
+<meta name="theme-color" content="#070d17">
+<link rel="canonical" href="https://loodatools.com/exempt-biz-status-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Looda Tools">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="면세사업자 사업장현황신고 대조 검증기 — 장부·홈택스 자동 대사">
+<meta property="og:description" content="장부와 홈택스의 신용카드·현금영수증·전자계산서 자료를 대조해 차액 원인, 누락 의심, 가산세 위험과 신고서 초안(별지 제19호서식)까지 — 전부 브라우저에서.">
+<meta property="og:url" content="https://loodatools.com/exempt-biz-status-check/">
+<meta property="og:image" content="https://loodatools.com/exempt-biz-status-check/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="면세사업자 사업장현황신고 대조 검증기 — 장부와 홈택스 자료를 대조해 차액·누락 의심·신고서 초안까지">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://loodatools.com/exempt-biz-status-check/og.png">
+<meta name="twitter:title" content="면세사업자 사업장현황신고 대조 검증기">
+<meta name="twitter:description" content="장부 CSV/XLSX와 홈택스 카드·현금영수증·전자계산서 자료를 브라우저에서 대조 — 차액 원인, 누락 의심, 별지 제19호서식 신고서 초안.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070d17'/%3E%3Ctext x='16' y='22' font-size='13' font-weight='700' text-anchor='middle' fill='%234fd1c5' font-family='Arial,sans-serif'%3E%E2%9C%93%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=20261219a">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://loodatools.com/exempt-biz-status-check/#app",
+      "name": "면세사업자 사업장현황신고 대조·검증기",
+      "url": "https://loodatools.com/exempt-biz-status-check/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "inLanguage": "ko",
+      "description": "자체 매출·매입 장부(CSV/XLSX)와 홈택스의 신용카드 매출·현금영수증·전자계산서·전자세금계산서 자료를 브라우저에서 대조해 항목별 차액, 누락 의심, 차액 원인 태그, 가산세 위험, 별지 제19호서식 사업장현황신고서 초안과 계산서합계표 초안을 만들어 주는 도구입니다.",
+      "isAccessibleForFree": true,
+      "datePublished": "2026-12-19",
+      "dateModified": "2026-12-19",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "featureList": [
+        "자체 매출·매입 장부 CSV/XLSX 업로드와 홈택스 조회 자료 5종 자동 판별·열 매핑",
+        "신용카드 매출·현금영수증 매출·전자계산서 매출·매입 계산서·매입 세금계산서 5개 범주 대조표",
+        "차액 원인 자동 태깅 — 연말 카드 매출 이월, 승인·입금 시차, 금액 불일치, 장부 누락 의심, 종이계산서, 과세·면세 겸영 혼입, 현금영수증 자진발급분 중복",
+        "별지 제19호서식 ① 수입금액 명세 · ② 수입금액 구성 명세 · ③ 적격증명 수취금액 초안",
+        "매출처별 계산서합계표 · 매입처별 계산서합계표 · 매입처별 세금계산서합계표 초안",
+        "가산세 위험 계산 — 현황신고 불성실 0.5%, 계산서합계표 0.5%/0.3%, 사업용계좌 0.2%, 현금영수증 미발급 20%",
+        "업종별 수입금액 검토표와 주의 항목 안내(의료업·학원·주택임대·1인미디어콘텐츠창작자 등)",
+        "CSV 내보내기와 인쇄/PDF 저장 — 100% 브라우저 로컬 처리, 서버 전송 0건"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Looda Tools", "item": "https://loodatools.com/" },
+        { "@type": "ListItem", "position": 2, "name": "생활·세금 계산기", "item": "https://loodatools.com/life-calc/" },
+        { "@type": "ListItem", "position": 3, "name": "면세사업자 사업장현황신고 대조·검증기", "item": "https://loodatools.com/exempt-biz-status-check/" }
+      ]
+    }
+  ]
+}
+</script>
+<!-- FAQ_JSONLD_START -->
+<script type="application/ld+json" id="faq-jsonld">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "면세사업자 사업장현황신고는 언제, 누가 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "부가가치세가 면세되는 개인사업자(그해 폐업·휴업자 포함)가 2026년 귀속분을 2027년 2월 10일(수)까지 사업장 소재지 관할 세무서에 신고합니다(소득세법 §78①). 병·의원, 한의원, 학원, 주택임대, 농·축·수산물 판매, 연예인, 대부업, 1인미디어콘텐츠창작자 등이 대표적입니다. 부가가치세 신고를 한 사업자(부가가치세법 제48조·제49조·제66조·제67조에 따른 신고)는 사업장현황신고를 한 것으로 보고, 과세·면세 겸영사업자가 부가가치세 신고 때 면세사업 수입금액 등을 신고한 경우에는 그 면세사업등에 대해 사업장현황신고를 한 것으로 봅니다(소득세법 §78①2). 사망·출국으로 제74조가 적용되는 경우에도 신고한 것으로 봅니다(같은 항 제1호)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "2027년 2월 10일이 지나면 가산세가 얼마인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "사업장현황신고 불성실 가산세(0.5%)는 의료업·수의업·약사업(약국)만 대상입니다. 신고하지 않았거나 미달 신고한 수입금액의 0.5%가 종합소득 결정세액에 더해지며, 산출세액이 없어도 적용됩니다(소득세법 §81조의3, 시행령 §147조의2). 학원·주택임대 등 다른 업종에는 이 가산세가 없지만, 신고하지 않으면 세무서가 사업장 현황을 조사·확인할 수 있습니다(시행령 §141⑤)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "계산서합계표를 안 내면 어떻게 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "매출·매입처별 계산서합계표 또는 매입처별 세금계산서합계표를 2월 10일까지 내지 않으면 공급가액의 0.5%(기한 후 1개월 이내에 내면 0.3%)가 가산세로 부과됩니다(소득세법 §81조의10①2·3, 제163조⑤). 신규 개업·간편장부대상자로서 직전 과세기간 수입금액 4,800만원 미만·원천징수 사업소득만 있는 소규모사업자는 제외됩니다(시행령 §147조의6①). 전자계산서를 발급·수취해 국세청에 전송된 분은 합계표를 내지 않아도 됩니다(§163⑤2)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "어떤 자료를 준비해야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "① 자체 매출·매입 장부(일자·구분·결제수단·거래처·금액) ② 홈택스 신용카드 매출 자료 ③ 홈택스 현금영수증 매출내역 ④ 홈택스 전자계산서 매출·매입 ⑤ 홈택스 전자세금계산서 매입입니다. CSV·XLSX·엑셀 복사붙여넣기를 모두 지원하며, 「샘플 장부·홈택스 자료 1클릭 체험」으로 먼저 결과를 볼 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "홈택스에서 자료를 어디서 내려받나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "신용카드 매출은 [조회/발급 → 세금신고납부 → 신용카드/판매(결제)대행 매출자료 조회], 현금영수증 매출은 [현금영수증 → 현금영수증(가맹점) → 매출내역 조회], 전자(세금)계산서는 [전자(세금)계산서 → 합계표 및 통계조회 → 전자(세금)계산서 합계표 조회]에서 내려받습니다. 메뉴 위치는 홈택스 개편에 따라 달라질 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "차액이 나왔는데 실제로 신고 금액을 얼마로 적어야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "이 도구는 장부 기준 신고 초안과 홈택스 우선 신고 초안을 함께 보여 줍니다. 신용카드·현금영수증·전자계산서 매출은 홈택스 조회 자료가 정본에 가깝고, 종이계산서·현금·계좌이체는 장부로 보완합니다. 홈택스 우선 초안의 「계산서 발급분」은 홈택스 전자계산서 전송분에 장부에만 있고 홈택스 전자계산서에 없는 종이계산서(전자 외)를 더한 값이라 같은 거래가 두 번 더해지지 않습니다. 차액의 원인을 확인해 장부와 신고서를 맞춘 뒤 최종 숫자를 정하세요. 이 도구는 신고 대행이나 세무 자문이 아닙니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "12월 카드 매출이 1월에 입금됐는데 2026년 매출인가요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "카드 매출은 승인일(거래일) 기준으로 2026년에 귀속됩니다. 2026년 12월 31일 승인분이 2027년 1월 입금으로 장부에 잡혔다면 12월 31일 귀속으로 수정해야 합니다. 이 도구는 다음 연도 1월 날짜의 장부 행을 2026년 12월의 홈택스 자료와 금액으로 짝지어 「연말 카드 매출 이월」로 표시합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "현금영수증 자진발급분은 어떻게 적나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "현금영수증 매출(자진발급 포함)은 홈택스 「현금영수증 매출내역」에 잡히므로 신고서의 현금영수증 매출 칸에 포함해 적습니다. 같은 금액을 장부의 기타 매출에 또 적으면 이중 계상이 됩니다. 이 도구는 기타 매출에 자진발급분이 다시 들어간 경우를 찾아 제외합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "계산서를 발행한 거래를 카드로도 받았다면 어떻게 적나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "별지 제19호서식 작성방법 3에 따라 계산서발행금액과 신용카드·현금영수증·기타 매출이 중복되는 경우에는 계산서발행금액에만 적습니다. 이 도구는 같은 거래처·금액이 계산서와 카드·현금영수증 매출에 모두 있으면 「계산서·카드 중복 계상」으로 표시합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "업종별 수입금액 검토표는 누가 내야 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "의료업자(병·의원·한의원), 동물병원(수의사), 학원, 주택임대, 대부업, 연예인, 주택신축판매·부동산매매업자, 성형외과·안과·치과·피부과·한방 병·의원 등이 수입금액 검토표·검토부표를 제출합니다. 2026년 귀속 신고분부터는 1인미디어콘텐츠창작자(유튜버 등)도 수입금액 검토표 제출 대상에 포함되었습니다(2025년 11월 「소득세 사무처리규정」 개정 행정예고)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "과세와 면세를 같이 하는데 어떻게 하나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "부가가치세 신고 때 면세 수입금액을 함께 신고했다면 면세사업에 대한 사업장현황신고를 한 것으로 봅니다(소득세법 §78①2 단서). 다만 면세 신고 수입금액 자체는 실제와 맞아야 하며, 과세 매출(예: 미용 목적 성형수술, 일반의약품 판매, 건강기능식품 판매)은 면세 수입금액에서 빼야 합니다. 이 도구는 장부의 과세 매출을 자동으로 분리합니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "올린 파일과 사업장 정보는 어디로 전송되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "어디에도 전송되지 않습니다. 파일은 브라우저 탭 안에서만 읽고 계산하며, 주민등록번호·생년월일·성명 등 민감 열은 읽는 즉시 버리고 셀 안에 섞인 주민등록번호도 마스킹합니다. F12 개발자 도구의 Network 탭에서 파일을 올리고 대조하는 동안 파일 데이터를 싣는 요청이 0건인지 직접 확인할 수 있습니다."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "이 결과를 그대로 신고해도 되나요?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "아닙니다. 이 도구는 대조·검증과 초안 작성을 돕는 참고 도구이며 신고 대행·세무 자문이 아닙니다. 업종코드, 수입금액 검토표, 가산세 적용 여부는 홈택스 신고 화면·관할 세무서·세무대리인과 최종 확인하세요."
+   }
+  }
+ ]
+}
+</script>
+<!-- FAQ_JSONLD_END -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T49T0RE5WC"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T49T0RE5WC');
+</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7997746626451818" crossorigin="anonymous"></script>
+<style id="ltb-css">
+.ltb{--ltb-line:rgba(128,138,152,.30);--ltb-fill:rgba(128,138,152,.09);--ltb-accent:var(--gold,var(--accent,#4cc9a8));
+max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic",sans-serif}
+.ltb *{box-sizing:border-box}
+.ltb .ltb-in{display:flex;align-items:center;gap:10px;min-width:0;padding:7px 8px 7px 12px;border:1px solid var(--ltb-line);border-radius:14px;background:var(--ltb-fill)}
+.ltb .ltb-lbl{flex:0 0 auto;font-size:12px;font-weight:800;line-height:1.2;opacity:.78;white-space:nowrap}
+.ltb .ltb-chips{display:flex;flex:1 1 auto;flex-wrap:nowrap;align-items:center;gap:6px;min-width:0;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:1px 2px 3px;scrollbar-width:thin;scrollbar-color:rgba(128,138,152,.45) transparent}
+.ltb .ltb-chips::-webkit-scrollbar{height:4px}
+.ltb .ltb-chips::-webkit-scrollbar-thumb{background:rgba(128,138,152,.45);border-radius:4px}
+.ltb .ltb-a{display:inline-flex;flex:0 0 auto;align-items:center;padding:6px 11px;border:1px solid var(--ltb-line);border-radius:999px;color:inherit;text-decoration:none;font-size:12.5px;font-weight:700;line-height:1.2;white-space:nowrap;transition:background .15s,border-color .15s}
+.ltb .ltb-a:hover{border-color:var(--ltb-accent);background:rgba(128,138,152,.16)}
+.ltb .ltb-a[aria-current="page"]{font-weight:800;border-color:var(--ltb-accent);box-shadow:inset 0 0 0 1px var(--ltb-accent)}
+.ltb .ltb-a[aria-current="page"]::before{content:"";display:inline-block;width:5px;height:5px;margin-right:6px;border-radius:50%;background:var(--ltb-accent)}
+.ltb .ltb-hub{flex:0 0 auto;border-style:dashed;opacity:.82;margin-left:2px}
+@media (max-width:640px){.ltb{padding:0 14px}.ltb .ltb-in{padding:6px 6px 6px 9px;gap:8px}.ltb .ltb-lbl{font-size:11px}.ltb .ltb-a{font-size:12px;padding:6px 9px}}
+@media (max-width:420px){.ltb .ltb-lbl{display:none}}
+@media print{.ltb{display:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top">사업장현황신고 대조기</a>
+    <nav aria-label="페이지 구역">
+      <a href="#workbench">작업대</a>
+      <a href="#guide">대조 가이드</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sources">출처</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ltb" id="ltb-nav" aria-label="한국 세금·생활 계산기 — 관련 툴">
+<div class="ltb-in">
+<span class="ltb-lbl">한국 세금</span>
+<div class="ltb-chips" id="ltb-chips">
+<a class="ltb-a" href="/exempt-biz-status-check/" aria-current="page">사업장현황신고 대조</a>
+<a class="ltb-a" href="/life-calc/year-end-tax/">연말정산 계산기</a>
+<a class="ltb-a" href="/life-calc/december-tax-plan/">12월 연말정산 시뮬레이터</a>
+<a class="ltb-a" href="/life-calc/salary-2027/">2027 실수령액</a>
+<a class="ltb-a" href="/life-calc/severance/">퇴직금·실업급여</a>
+<a class="ltb-a ltb-hub" href="/life-calc/">생활계산기 허브</a>
+</div>
+<a class="ltb-a ltb-hub" href="/">전체 툴</a>
+</div>
+</nav>
+
+<main id="top" class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">면세사업자 사업장현황신고 · 2026년 귀속 · 2027년 2월 10일(수) 마감 · 전부 브라우저에서</p>
+    <h1>면세사업자 사업장현황신고 대조 검증기 — 장부·홈택스 자동 대사로 누락·차액 점검, 신고서 초안까지</h1>
+    <p class="lede"><strong>핵심만:</strong> 자체 매출·매입 장부(CSV·XLSX)와 홈택스의 <strong>신용카드 매출·현금영수증·전자계산서</strong> 자료를 올리면, 항목별 차액과 누락 의심, 차액 원인, 가산세 위험, <strong>별지 제19호서식 사업장현황신고서 초안</strong>까지 브라우저에서 바로 대조합니다.</p>
+    <div class="hero-cta">
+      <button id="btnSampleHero" class="btn cta cta-lg" type="button">샘플 장부·홈택스 자료 1클릭 체험</button>
+      <span class="hero-cta-note">가상의 한의원 1년 치 예시 · 가입 없음 · 파일은 이 브라우저 밖으로 나가지 않습니다</span>
+    </div>
+    <div class="badges">
+      <span class="badge deadline">2026년 귀속 신고기한 2027-02-10(수)</span>
+      <span class="badge">별지 제19호서식 ①②③ 초안</span>
+      <span class="badge">소득세법 §78 · §81조의3 · §81조의10</span>
+      <span class="badge">로그인 없음 · 서버 전송 0건</span>
+    </div>
+    <p class="privacy-banner" id="privacyBanner"><strong>100% 브라우저 로컬 처리 — 서버 전송 0건 (F12 Network 탭으로 직접 확인 가능).</strong> 올린 장부·홈택스 파일은 이 탭 밖으로 나가지 않으며, 주민등록번호·생년월일 열은 읽는 즉시 버립니다.</p>
+  </section>
+
+<div class="ad-slot" data-ad-slot="top" hidden aria-label="Advertisement"></div>
+
+  <div class="tabbar" role="tablist" aria-label="작업 단계">
+    <button class="tabbtn" id="tab-data" type="button" role="tab" aria-selected="true" aria-controls="panel-data" data-tab="data"><span>1 · 자료 불러오기</span><span class="t-sub">장부 · 홈택스 5종 · 샘플</span></button>
+    <button class="tabbtn" id="tab-biz" type="button" role="tab" aria-selected="false" aria-controls="panel-biz" data-tab="biz" tabindex="-1"><span>2 · 사업장 정보</span><span class="t-sub">업종 · 가산세 설정</span></button>
+    <button class="tabbtn" id="tab-recon" type="button" role="tab" aria-selected="false" aria-controls="panel-recon" data-tab="recon" tabindex="-1"><span>3 · 대조 결과</span><span class="t-sub" id="tabReconBadge">항목별 차액</span></button>
+    <button class="tabbtn" id="tab-missing" type="button" role="tab" aria-selected="false" aria-controls="panel-missing" data-tab="missing" tabindex="-1"><span>4 · 누락 의심</span><span class="t-sub">원인 태그 · 조치</span></button>
+    <button class="tabbtn" id="tab-draft" type="button" role="tab" aria-selected="false" aria-controls="panel-draft" data-tab="draft" tabindex="-1"><span>5 · 신고서 초안</span><span class="t-sub">별지 제19호서식 ①②③</span></button>
+    <button class="tabbtn" id="tab-export" type="button" role="tab" aria-selected="false" aria-controls="panel-export" data-tab="export" tabindex="-1"><span>6 · 내보내기</span><span class="t-sub">CSV · 인쇄 PDF</span></button>
+  </div>
+
+  <div id="workbench">
+
+  <!-- ══════════════ 1 · 자료 ══════════════ -->
+  <section class="panel card" id="panel-data" role="tabpanel" aria-labelledby="tab-data">
+    <div class="card-head">
+      <h2>1 · 장부와 홈택스 자료 불러오기</h2>
+      <div class="btns">
+        <button id="btnSample" class="btn cta small" type="button">샘플 장부·홈택스 자료 1클릭 체험</button>
+        <button id="btnChooseFile" class="btn small" type="button">CSV / XLSX 업로드</button>
+        <input id="fileInput" type="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls" hidden multiple>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label for="dsType">업로드할 자료 종류 (자동 판별이 안 되면 직접 고르세요)</label>
+        <select id="dsType">
+          <option value="">자동 판별 (머리글·파일 이름으로 인식)</option>
+          <option value="ledger">자체 매출·매입 장부 (통합)</option>
+          <option value="ledger_sales">자체 매출장 (매출만)</option>
+          <option value="ledger_purchase">자체 매입장 (매입만)</option>
+          <option value="hometax_card">홈택스 · 신용카드 매출 자료</option>
+          <option value="hometax_cash">홈택스 · 현금영수증 매출 자료</option>
+          <option value="hometax_sales_invoice">홈택스 · 전자계산서 매출</option>
+          <option value="hometax_purchase_invoice">홈택스 · 전자계산서 매입</option>
+          <option value="hometax_purchase_taxinvoice">홈택스 · 전자세금계산서 매입</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="btnPasteToggle">엑셀에서 복사한 표 붙여넣기</label>
+        <div><button id="btnPasteToggle" class="btn small" type="button" aria-expanded="false">붙여넣기 칸 열기</button></div>
+      </div>
+    </div>
+
+    <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="장부 또는 홈택스 CSV·XLSX 파일을 여기로 끌어다 놓기">
+      <strong>여기에 CSV·XLSX 파일을 끌어다 놓거나 클릭하세요</strong> <span class="dim">— 여러 파일을 한 번에 올려도 됩니다. 홈택스에서 내려받은 그대로(총합계·반복 머리글·쉼표·빈 칸·UTF-8 BOM·주민번호 열이 섞여 있어도) 읽습니다.</span>
+    </div>
+
+    <div id="pasteWrap" class="hidden">
+      <label for="pasteBox">엑셀·구글시트에서 복사한 셀을 붙여넣으세요 (머리글 행 포함)</label>
+      <textarea id="pasteBox" class="pastebox" rows="6" spellcheck="false" placeholder="거래일&#9;구분&#9;결제수단&#9;거래처&#9;금액&#10;2026-01-31&#9;매출&#9;카드&#9;카드매출 정산&#9;21400000&#10;2026-02-28&#9;매출&#9;현금영수증&#9;현금매출 정산&#9;2150000"></textarea>
+      <div class="actions"><button id="btnParsePaste" class="btn primary small" type="button">붙여넣은 표 읽기</button><span id="pasteMsg" class="small dim"></span></div>
+    </div>
+
+    <p id="dataStatus" class="statusline">아직 불러온 자료가 없습니다 — <strong>샘플 장부·홈택스 자료 1클릭 체험</strong>을 누르면 결과 화면까지 바로 볼 수 있습니다.</p>
+    <p class="hint">자료 종류별로 필요한 열: <strong>날짜 · 금액</strong>(필수), <strong>거래처</strong>, 장부는 <strong>매출/매입 구분 · 결제수단 · 과세구분 · 계산서구분 · 발급유형</strong>. 열 이름이 조금 달라도 자동으로 찾고, 틀리면 각 자료 카드에서 바꿀 수 있습니다. 주민등록번호·생년월일·성명 열은 읽는 즉시 버리고, 셀 안에 섞인 주민등록번호는 앞 6자리만 남기고 마스킹합니다.</p>
+
+    <div id="datasetList"></div>
+  </section>
+
+  <!-- ══════════════ 2 · 사업장 정보 ══════════════ -->
+  <section class="panel card" id="panel-biz" role="tabpanel" aria-labelledby="tab-biz" hidden>
+    <div class="card-head"><h2>2 · 사업장 정보와 가산세 설정</h2></div>
+
+    <div class="grid3">
+      <div class="field">
+        <label for="bizYear">과세기간 (귀속 연도)</label>
+        <select id="bizYear"><option value="2026" selected>2026년 귀속 — 2027-02-10(수) 마감</option></select>
+      </div>
+      <div class="field">
+        <label for="bizIndustry">업종</label>
+        <select id="bizIndustry">
+          <option value="medical">의료업 (병·의원·한의원·치과)</option>
+          <option value="veterinary">수의업 (동물병원)</option>
+          <option value="pharmacy">약국 (약사업)</option>
+          <option value="academy">학원·교습소</option>
+          <option value="housing_rental">주택임대업</option>
+          <option value="realestate_sale">주택신축판매업·부동산매매업</option>
+          <option value="lending">대부업</option>
+          <option value="entertainment">연예인 (가수·모델·배우)</option>
+          <option value="agri">농·축·수산물 도소매</option>
+          <option value="creator">1인미디어콘텐츠창작자 (유튜버 등)</option>
+          <option value="personal_service">인적용역 (캐디·대리운전·퀵서비스)</option>
+          <option value="other">기타 면세사업</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bizUptae">업태</label>
+        <input id="bizUptae" type="text" placeholder="예: 보건업" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="bizJongmok">종목</label>
+        <input id="bizJongmok" type="text" placeholder="예: 한의원" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="bizCode">업종코드</label>
+        <input id="bizCode" type="text" inputmode="numeric" placeholder="예: 851212" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="bizPrevRevenue">직전 과세기간(2025년) 사업소득 수입금액 (원)</label>
+        <input id="bizPrevRevenue" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 298000000">
+      </div>
+      <div class="field">
+        <label for="bizBookkeeping">장부 유형</label>
+        <select id="bizBookkeeping">
+          <option value="auto">자동 (업종·수입금액으로 판단)</option>
+          <option value="double">복식부기의무자</option>
+          <option value="simple">간편장부대상자</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bizAccountUsed">사업용계좌 사용</label>
+        <select id="bizAccountUsed">
+          <option value="yes">모두 사업용계좌로 거래</option>
+          <option value="partial">일부 다른 계좌·현금 사용</option>
+          <option value="no">사업용계좌를 쓰지 않음</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="bizAccountUnused">사업용계좌 미사용 금액 (원)</label>
+        <input id="bizAccountUnused" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 6500000">
+      </div>
+      <div class="field">
+        <label for="cashMissed">현금영수증 미발급 금액 (원 · 의무발행업종)</label>
+        <input id="cashMissed" type="number" min="0" step="1000" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="field">
+        <label for="underReportAmount">누락·미달 신고 수입금액 (원 · 비우면 자동 추정)</label>
+        <input id="underReportAmount" type="number" min="0" step="1000" inputmode="numeric" placeholder="비우면 홈택스 초안 − 장부 초안">
+      </div>
+    </div>
+
+    <div class="checks">
+      <label class="chk"><input id="bizNew" type="checkbox"> 해당 과세기간 신규 개업 (소규모사업자)</label>
+      <label class="chk"><input id="bizCashOnly" type="checkbox"> 원천징수(연말정산) 사업소득만 있음</label>
+      <label class="chk"><input id="bizSmallOverride" type="checkbox"> 소규모사업자로 직접 지정 (계산서합계표 가산세 제외)</label>
+      <label class="chk"><input id="bizBlended" type="checkbox"> 과세·면세 겸영 사업자</label>
+      <label class="chk"><input id="subSales" type="checkbox" checked> 매출처별 계산서합계표 제출(또는 전자전송)</label>
+      <label class="chk"><input id="subPurInv" type="checkbox" checked> 매입처별 계산서합계표 제출</label>
+      <label class="chk"><input id="subPurTax" type="checkbox" checked> 매입처별 세금계산서합계표 제출</label>
+      <label class="chk"><input id="lateMonth" type="checkbox"> 기한(2/10) 후 1개월 이내에 제출 (가산세 0.3%)</label>
+    </div>
+
+    <div id="industryCard" class="rescard"></div>
+    <div id="bizWarnings" class="warnbox"></div>
+    <p class="hint">업종·수입금액에 따른 가산세 대상 판단은 소득세법 §81조의3·§81조의10, 시행령 §147조의2·§147조의6·§133, §208⑤ 단서, §211조의2와 국세청 안내를 기준으로 한 참고값입니다. 최종 적용 여부는 관할 세무서·세무대리인과 확인하세요.</p>
+  </section>
+
+  <!-- ══════════════ 3 · 대조 결과 ══════════════ -->
+  <section class="panel card" id="panel-recon" role="tabpanel" aria-labelledby="tab-recon" hidden>
+    <div class="card-head"><h2>3 · 항목별 대조 결과</h2>
+      <label class="chk" style="margin:0 0 0 auto"><input id="diffOnly" type="checkbox"> 차이가 있는 범주만 보기</label>
+    </div>
+    <div id="tiles" class="tiles"></div>
+    <div class="tablewrap" id="reconTable"></div>
+    <div id="categoryCards"></div>
+    <p class="hint">대조 기준: 장부는 과세 매출·수입금액 제외·자진발급 중복분을 뺀 면세 매출이며, 홈택스 자료는 신용카드 승인일·현금영수증 발급일·전자계산서 작성일 기준 합계입니다. 차액 = 자체 장부 − 홈택스 자료. 음수(−)면 홈택스 자료가 더 크다는 뜻으로 장부 누락을 먼저 확인하세요.</p>
+  </section>
+
+  <!-- ══════════════ 4 · 누락 의심 ══════════════ -->
+  <section class="panel card" id="panel-missing" role="tabpanel" aria-labelledby="tab-missing" hidden>
+    <div class="card-head"><h2>4 · 누락 의심 목록과 원인 태그</h2></div>
+    <div id="tagChips" class="chips-row"></div>
+    <div class="tablewrap" id="problemTable"></div>
+    <p class="hint">같은 금액·날짜(±31일)끼리 먼저 짝짓고, 거래처가 같으면서 금액이 다른 행은 금액 불일치로 묶습니다. 원인을 확인해 장부 또는 신고서에 반영한 뒤, 다시 자료를 올리면 목록이 갱신됩니다.</p>
+  </section>
+
+  <!-- ══════════════ 5 · 신고서 초안 ══════════════ -->
+  <section class="panel card" id="panel-draft" role="tabpanel" aria-labelledby="tab-draft" hidden>
+    <div class="card-head"><h2>5 · 사업장현황신고서 초안 (별지 제19호서식)</h2>
+      <div class="btns">
+        <label for="draftBasis" style="margin:0">초안 기준</label>
+        <select id="draftBasis">
+          <option value="hometax">홈택스 우선 (권장) — 카드·현금영수증·전자계산서는 홈택스 자료</option>
+          <option value="ledger">장부 기준 — 자체 매출장 금액 그대로</option>
+        </select>
+      </div>
+    </div>
+    <div id="draftChecks"></div>
+    <div id="draftTables"></div>
+    <div id="scheduleTables"></div>
+    <div class="draft-block">
+      <h3>가산세·경보</h3>
+      <div class="tablewrap" id="riskTable"></div>
+    </div>
+    <p class="hint">이 초안은 참고용입니다. 실제 신고는 홈택스 「사업장현황 신고」 화면에서 하며, 업종코드·수입금액 검토표·가산세 적용 여부는 관할 세무서와 최종 확인하세요. 이 도구는 신고 대행·세무 자문이 아닙니다.</p>
+  </section>
+
+  <!-- ══════════════ 6 · 내보내기 ══════════════ -->
+  <section class="panel card" id="panel-export" role="tabpanel" aria-labelledby="tab-export" hidden>
+    <div class="card-head"><h2>6 · 내보내기 — CSV와 인쇄 PDF</h2></div>
+    <div class="actions">
+      <button id="btnCsvRecon" class="btn primary small" type="button">대조표 CSV</button>
+      <button id="btnCsvProblems" class="btn small" type="button">누락 의심 CSV</button>
+      <button id="btnCsvDraft" class="btn small" type="button">신고서 초안 CSV</button>
+      <button id="btnCsvSalesInv" class="btn small" type="button">매출처별 계산서합계표 CSV</button>
+      <button id="btnCsvPurInv" class="btn small" type="button">매입처별 계산서합계표 CSV</button>
+      <button id="btnCsvPurTax" class="btn small" type="button">매입처별 세금계산서합계표 CSV</button>
+      <button id="btnJson" class="btn small" type="button">결과 JSON</button>
+      <button id="btnPrint" class="btn small" type="button">신고서 초안 인쇄 / PDF 저장</button>
+    </div>
+    <div id="exportSummary"></div>
+    <p class="hint">CSV는 UTF-8(BOM)으로 저장되어 엑셀에서 바로 열립니다. 다운로드·인쇄 모두 브라우저 메모리에서 만들어지며 서버로 보내지 않습니다.</p>
+  </section>
+
+  </div><!-- /workbench -->
+
+<div class="ad-slot" data-ad-slot="result" hidden aria-label="Advertisement"></div>
+
+  <!-- ═══════════════ 대조 가이드 ═══════════════ -->
+  <section id="guide" class="card guide">
+    <h2>면세사업자 사업장현황신고, 이렇게 대조합니다</h2>
+
+    <h3>1. 사업장현황신고 한눈에 — 누가, 언제, 무엇을</h3>
+    <p>부가가치세가 면세되는 개인사업자(병·의원·한의원·치과, 학원, 주택임대, 농·축·수산물 판매, 연예인, 대부업, 1인미디어콘텐츠창작자 등)는 직전 연도의 수입금액과 사업장 현황을 <strong>다음 연도 2월 10일</strong>까지 사업장 소재지 관할 세무서에 신고합니다(소득세법 §78①). 2026년 귀속분 기한은 <strong>2027년 2월 10일(수)</strong>입니다.</p>
+    <ul>
+      <li>그해에 폐업하거나 휴업한 사업자도 신고 대상입니다(§78① 괄호).</li>
+      <li>사업장이 두 곳 이상이면 사업장마다 따로 신고합니다(시행령 §141③).</li>
+      <li>부가가치세 신고를 한 사업자(부가가치세법 §48·§49·§66·§67 신고)는 사업장현황신고를 한 것으로 보고(§78①2), 과세·면세를 겸영하면서 부가가치세 신고 때 면세사업 수입금액 등을 신고한 경우에는 그 면세사업등에 대해 사업장현황신고를 한 것으로 봅니다(같은 호 단서). 사망·출국으로 §74가 적용되는 경우에도 신고한 것으로 봅니다(같은 항 제1호).</li>
+      <li>납세조합에 가입해 수입금액을 신고한 자, 독립된 자격의 보험모집인, 사업장 없이 음료품을 배달하는 계약배달 판매원 등은 신고하지 않을 수 있습니다(§78③, 시행령 §141④).</li>
+    </ul>
+    <p>신고서(별지 제19호서식)에는 ① 업종별 수입금액 명세, ② 수입금액(매출액) 구성 명세, ③ 적격증명(계산서·세금계산서·신용카드) 수취금액, ④ 폐업신고가 들어가고, 계산서를 발급·수취했다면 매출처별·매입처별 계산서합계표와 매입처별 세금계산서합계표를 같은 기한까지 냅니다. 업종에 따라 수입금액 검토표(또는 검토부표)를 함께 제출합니다.</p>
+
+    <h3>2. 신고서 ①②③ 칸 읽는 법</h3>
+    <div class="tablewrap">
+      <table class="tbl limtbl">
+        <thead><tr><th>표</th><th>칸</th><th>적는 내용</th></tr></thead>
+        <tbody>
+          <tr><td>① 수입금액(매출액) 명세</td><td>업태 · 종목 · 업종코드 · 합계 수입금액 · 수입금액 제외</td><td>업태·종목별로 구분한 연간 수입금액. 간편장부대상자의 자산 매각 등 소득세 수입금액에서 제외되는 금액은 「수입금액 제외」에 적습니다.</td></tr>
+          <tr><td>② 수입금액(매출액) 구성 명세</td><td>계산서 발급분 · 매입자발행 계산서 · 신용카드 매출 · 현금영수증 매출 · 기타 매출</td><td>합계는 ①의 수입금액(수입금액 제외를 뺀 금액)과 일치해야 합니다. 계산서발행금액과 신용카드·현금영수증·기타 매출이 겹치면 <strong>계산서발행금액에만</strong> 적습니다.</td></tr>
+          <tr><td>③ 적격증명 수취금액</td><td>매입 계산서(전자 / 전자 외 / 매입자발행), 매입 세금계산서(전자 / 전자 외 / 매입자발행), 신용카드·현금영수증 매입금액</td><td>해당 과세기간의 사업 관련 매입금액을 구분해 적습니다. 전자계산서·전자세금계산서는 매출처가 과세기간 종료일의 다음 달 11일까지 국세청에 전송한 분을 적습니다.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3. 홈택스에서 무엇을 어디서 내려받나</h3>
+    <div class="tablewrap">
+      <table class="tbl limtbl">
+        <thead><tr><th>자료</th><th>홈택스 메뉴(예시)</th><th>이 도구에서의 쓰임</th></tr></thead>
+        <tbody>
+          <tr><td>신용카드 매출 자료</td><td>조회/발급 → 세금신고납부 → 신용카드/판매(결제)대행 매출자료 조회</td><td>② 신용카드 매출 · 카드 대조</td></tr>
+          <tr><td>현금영수증 매출내역</td><td>현금영수증 → 현금영수증(가맹점) → 매출내역 조회/누계조회</td><td>② 현금영수증 매출 · 현금영수증 대조(자진발급 포함)</td></tr>
+          <tr><td>전자계산서 매출·매입</td><td>전자(세금)계산서 → 합계표 및 통계조회 → 전자(세금)계산서 합계표 조회</td><td>② 계산서 발급분 · ③ 매입 계산서 전자</td></tr>
+          <tr><td>전자세금계산서 매입</td><td>전자(세금)계산서 → 합계표 및 통계조회 → 전자세금계산서 합계표 조회</td><td>③ 매입 세금계산서 전자</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>메뉴 이름은 홈택스 개편에 따라 조금씩 달라질 수 있습니다. 조회 결과를 CSV·XLSX로 내려받거나 화면에서 복사해 이 도구에 그대로 붙여넣으면 됩니다. 파일은 브라우저 탭 안에서만 읽습니다.</p>
+
+    <h3>4. 대조 순서 — 5단계</h3>
+    <ul>
+      <li><strong>① 자료 올리기</strong> — 자체 매출·매입 장부 1개와 홈택스 자료 5종(카드·현금영수증·전자계산서 매출·매입 계산서·매입 세금계산서)을 올립니다. 자료 종류는 머리글과 파일 이름으로 자동 판별하고, 틀리면 카드에서 바꿉니다.</li>
+      <li><strong>② 사업장 정보 확인</strong> — 업종·업태·종목·업종코드, 직전 연도 수입금액, 겸영 여부, 계산서합계표 제출 여부, 사업용계좌 사용 여부를 체크합니다.</li>
+      <li><strong>③ 대조 결과 보기</strong> — 항목별로 장부 합계, 홈택스 합계, 차액을 봅니다. 차액 = 장부 − 홈택스이고, 음수면 홈택스 자료가 더 크므로 장부 누락을 먼저 확인합니다.</li>
+      <li><strong>④ 누락 의심 처리</strong> — 원인 태그(연말 카드 매출 이월, 금액 불일치, 장부 누락 의심, 종이계산서, 과세·면세 혼입, 자진발급분 중복 등)를 보고 장부나 신고서를 고칩니다.</li>
+      <li><strong>⑤ 신고서 초안 확인</strong> — 홈택스 우선 초안과 장부 기준 초안을 비교하고, 별지 제19호서식 ①②③ 칸별 숫자와 계산서합계표 초안을 CSV·PDF로 저장합니다.</li>
+    </ul>
+
+    <h3>5. 차액 원인 8가지와 처리 방법</h3>
+    <div class="tablewrap">
+      <table class="tbl limtbl">
+        <thead><tr><th>원인</th><th>이런 경우</th><th>처리</th></tr></thead>
+        <tbody>
+          <tr><td>연말 카드 매출 이월</td><td>12월 31일 승인분이 다음 연도 1월 입금으로 장부에 잡힘</td><td>승인일(거래일) 기준으로 12월 31일 귀속 수정</td></tr>
+          <tr><td>승인·입금 시차</td><td>카드사 정산일과 장부 날짜가 며칠 어긋남</td><td>과세기간 안인지 확인하고 승인일 기준으로 맞춤</td></tr>
+          <tr><td>금액 불일치</td><td>부분취소·수수료·승인금액 차이</td><td>승인내역을 확인해 차액을 장부·신고서에 반영</td></tr>
+          <tr><td>장부 누락 의심</td><td>홈택스에는 있는데 장부에 없음</td><td>매출 누락인지 확인해 장부에 반영</td></tr>
+          <tr><td>홈택스 자료 누락 의심</td><td>장부에만 있고 홈택스 자료에 없음</td><td>승인취소·기간 외·증빙 유형 혼입인지 확인</td></tr>
+          <tr><td>종이계산서(전자 외)</td><td>전자계산서로 전송되지 않은 종이 계산서</td><td>매출처별·매입처별 계산서합계표로 2월 10일까지 제출</td></tr>
+          <tr><td>과세·면세 겸영 혼입</td><td>미용 목적 성형수술, 일반의약품·건강기능식품 판매 등 과세 매출이 면세 장부에 섞임</td><td>면세 수입금액에서 제외하고 부가가치세 신고에 반영</td></tr>
+          <tr><td>현금영수증 자진발급분 중복</td><td>홈택스 현금영수증 매출(자진발급 포함)을 기타매출에도 다시 기재</td><td>기타매출에서 빼고 현금영수증 매출에만 기재</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6. 가산세 4종 — 얼마나 붙나</h3>
+    <div class="tablewrap">
+      <table class="tbl limtbl">
+        <thead><tr><th>가산세</th><th>대상·세율</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>사업장현황신고 불성실</td><td>의료업·수의업·약사업(약국)만 — 미신고·미달 신고 수입금액의 0.5% (산출세액이 없어도 적용)</td><td>소득세법 §81조의3, 시행령 §147조의2</td></tr>
+          <tr><td>계산서·세금계산서 합계표 제출 불성실</td><td>공급가액의 0.5% (기한 후 1개월 이내 제출 시 0.3%) — 소규모사업자 제외</td><td>소득세법 §81조의10①2·3, 시행령 §147조의6①</td></tr>
+          <tr><td>사업용계좌 미사용</td><td>복식부기의무자 중 업종별 기준금액 이상 — 사용하지 않은 금액의 0.2%</td><td>소득세법 §81조의8, §160조의5</td></tr>
+          <tr><td>현금영수증 미발급</td><td>의무발행업종 — 건당 10만원 이상 현금 거래 미발급금액의 20% (10일 내 자진발급 10%)</td><td>소득세법 §81조의9, 시행령 별표 3의3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>여기서 <strong>소규모사업자</strong>는 ① 원천징수 대상 사업소득만 있는 자, ② 간편장부대상자로서 직전 과세기간 사업소득 수입금액이 4,800만원에 미달하는 자, ③ 해당 과세기간에 신규로 사업을 시작한 자입니다(시행령 §147조의6①). 의료업·수의업·약사업(약국)은 간편장부대상자에서 빠지므로(시행령 §208⑤ 단서) ②에는 해당하지 않습니다.</p>
+
+    <h3>7. 업종별 수입금액 검토표와 주의 항목</h3>
+    <div class="tablewrap">
+      <table class="tbl limtbl">
+        <thead><tr><th>업종</th><th>검토표</th><th>자주 놓치는 항목</th></tr></thead>
+        <tbody>
+          <tr><td>의료업 (병·의원, 한의원, 치과)</td><td>의료업자 수입금액 검토표(별지 제19호의2), 성형외과·안과·치과·피부과·한방 병·의원은 전용 부표</td><td>급여(건강보험)와 비급여 수입 구분, 과세 진료(미용 성형) 분리, 현금영수증 의무발행, 복식부기 의무</td></tr>
+          <tr><td>동물병원(수의업)</td><td>의료업자 수입금액 검토표</td><td>진료와 용품 판매(과세) 구분, 0.5% 가산세 대상</td></tr>
+          <tr><td>약국(약사업)</td><td>별도 부표 없음</td><td>처방조제(면세)와 일반의약품 판매(과세) 구분, 0.5% 가산세 대상</td></tr>
+          <tr><td>학원</td><td>학원사업자 수입금액 검토표(별지 제19호의5)</td><td>과목·반별 수강인원·교습비, 고용보험기금 등 지원금, 기타수입(입학금·교재대)</td></tr>
+          <tr><td>주택임대</td><td>주택임대사업자 수입금액 검토표(별지 제19호의7)</td><td>임대물건별 월세·보증금·임대기간, 간주임대료 대상 여부</td></tr>
+          <tr><td>1인미디어콘텐츠창작자</td><td>1인미디어콘텐츠창작자 수입금액 검토표(2026년 신설)</td><td>채널 URL·플랫폼, 원화·외화 수입, 후원금, 경비</td></tr>
+          <tr><td>대부업 · 연예인 · 주택신축판매·부동산매매</td><td>각 업종 검토표(별지 제19호의3·제19호의6 등)</td><td>수입원별 구분, 계약서·원천징수영수증 대조</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>8. 신고 전 최종 체크리스트</h3>
+    <ul>
+      <li>① 수입금액 = ② 구성 명세 합계인지 확인합니다(수입금액 제외 제외).</li>
+      <li>계산서 발행분과 카드·현금영수증 매출이 겹친 거래는 계산서발행금액에만 적었는지 봅니다.</li>
+      <li>12월 말 카드 매출이 1월 입금으로 빠지지 않았는지, 현금영수증 자진발급분을 기타매출에 또 넣지 않았는지 확인합니다.</li>
+      <li>과세 매출(미용 성형, 일반의약품·건강기능식품 판매 등)을 면세 수입금액에서 뺐는지 봅니다.</li>
+      <li>종이계산서·종이세금계산서가 있으면 매출처별·매입처별 합계표를 2월 10일까지 제출합니다(전자 전송분은 면제).</li>
+      <li>업종에 맞는 수입금액 검토표(또는 검토부표)를 함께 냈는지 확인합니다.</li>
+    </ul>
+
+    <h3>9. 이 도구가 하지 않는 것</h3>
+    <p>건강보험 요양급여 자료·자동차보험·산재보험 진료비 자료와의 대조, 수입금액 검토표 자체의 작성, 홈택스 자동 제출, 종합소득세·부가가치세 세액 계산, 주택임대 간주임대료 계산은 하지 않습니다. 업종·수입금액에 따른 가산세 안내는 참고값이며, 실제 신고 전에는 홈택스 신고 화면과 관할 세무서·세무대리인에게 최종 확인하세요. 이 도구는 신고 대행·세무 자문이 아닙니다.</p>
+  </section>
+
+  <!-- ═══════════════ FAQ ═══════════════ -->
+  <section id="faq" class="card">
+    <h2>자주 묻는 질문</h2>
+
+    <details class="faq"><summary>면세사업자 사업장현황신고는 언제, 누가 하나요?</summary><p>부가가치세가 면세되는 개인사업자(그해 폐업·휴업자 포함)가 2026년 귀속분을 2027년 2월 10일(수)까지 사업장 소재지 관할 세무서에 신고합니다(소득세법 §78①). 병·의원, 한의원, 학원, 주택임대, 농·축·수산물 판매, 연예인, 대부업, 1인미디어콘텐츠창작자 등이 대표적입니다. 부가가치세 신고를 한 사업자(부가가치세법 제48조·제49조·제66조·제67조에 따른 신고)는 사업장현황신고를 한 것으로 보고, 과세·면세 겸영사업자가 부가가치세 신고 때 면세사업 수입금액 등을 신고한 경우에는 그 면세사업등에 대해 사업장현황신고를 한 것으로 봅니다(소득세법 §78①2). 사망·출국으로 제74조가 적용되는 경우에도 신고한 것으로 봅니다(같은 항 제1호).</p></details>
+
+    <details class="faq"><summary>2027년 2월 10일이 지나면 가산세가 얼마인가요?</summary><p>사업장현황신고 불성실 가산세(0.5%)는 의료업·수의업·약사업(약국)만 대상입니다. 신고하지 않았거나 미달 신고한 수입금액의 0.5%가 종합소득 결정세액에 더해지며, 산출세액이 없어도 적용됩니다(소득세법 §81조의3, 시행령 §147조의2). 학원·주택임대 등 다른 업종에는 이 가산세가 없지만, 신고하지 않으면 세무서가 사업장 현황을 조사·확인할 수 있습니다(시행령 §141⑤).</p></details>
+
+    <details class="faq"><summary>계산서합계표를 안 내면 어떻게 되나요?</summary><p>매출·매입처별 계산서합계표 또는 매입처별 세금계산서합계표를 2월 10일까지 내지 않으면 공급가액의 0.5%(기한 후 1개월 이내에 내면 0.3%)가 가산세로 부과됩니다(소득세법 §81조의10①2·3, 제163조⑤). 신규 개업·간편장부대상자로서 직전 과세기간 수입금액 4,800만원 미만·원천징수 사업소득만 있는 소규모사업자는 제외됩니다(시행령 §147조의6①). 전자계산서를 발급·수취해 국세청에 전송된 분은 합계표를 내지 않아도 됩니다(§163⑤2).</p></details>
+
+    <details class="faq"><summary>어떤 자료를 준비해야 하나요?</summary><p>① 자체 매출·매입 장부(일자·구분·결제수단·거래처·금액) ② 홈택스 신용카드 매출 자료 ③ 홈택스 현금영수증 매출내역 ④ 홈택스 전자계산서 매출·매입 ⑤ 홈택스 전자세금계산서 매입입니다. CSV·XLSX·엑셀 복사붙여넣기를 모두 지원하며, 「샘플 장부·홈택스 자료 1클릭 체험」으로 먼저 결과를 볼 수 있습니다.</p></details>
+
+    <details class="faq"><summary>홈택스에서 자료를 어디서 내려받나요?</summary><p>신용카드 매출은 [조회/발급 → 세금신고납부 → 신용카드/판매(결제)대행 매출자료 조회], 현금영수증 매출은 [현금영수증 → 현금영수증(가맹점) → 매출내역 조회], 전자(세금)계산서는 [전자(세금)계산서 → 합계표 및 통계조회 → 전자(세금)계산서 합계표 조회]에서 내려받습니다. 메뉴 위치는 홈택스 개편에 따라 달라질 수 있습니다.</p></details>
+
+    <details class="faq"><summary>차액이 나왔는데 실제로 신고 금액을 얼마로 적어야 하나요?</summary><p>이 도구는 장부 기준 신고 초안과 홈택스 우선 신고 초안을 함께 보여 줍니다. 신용카드·현금영수증·전자계산서 매출은 홈택스 조회 자료가 정본에 가깝고, 종이계산서·현금·계좌이체는 장부로 보완합니다. 홈택스 우선 초안의 「계산서 발급분」은 홈택스 전자계산서 전송분에 장부에만 있고 홈택스 전자계산서에 없는 종이계산서(전자 외)를 더한 값이라 같은 거래가 두 번 더해지지 않습니다. 차액의 원인을 확인해 장부와 신고서를 맞춘 뒤 최종 숫자를 정하세요. 이 도구는 신고 대행이나 세무 자문이 아닙니다.</p></details>
+
+    <details class="faq"><summary>12월 카드 매출이 1월에 입금됐는데 2026년 매출인가요?</summary><p>카드 매출은 승인일(거래일) 기준으로 2026년에 귀속됩니다. 2026년 12월 31일 승인분이 2027년 1월 입금으로 장부에 잡혔다면 12월 31일 귀속으로 수정해야 합니다. 이 도구는 다음 연도 1월 날짜의 장부 행을 2026년 12월의 홈택스 자료와 금액으로 짝지어 「연말 카드 매출 이월」로 표시합니다.</p></details>
+
+    <details class="faq"><summary>현금영수증 자진발급분은 어떻게 적나요?</summary><p>현금영수증 매출(자진발급 포함)은 홈택스 「현금영수증 매출내역」에 잡히므로 신고서의 현금영수증 매출 칸에 포함해 적습니다. 같은 금액을 장부의 기타 매출에 또 적으면 이중 계상이 됩니다. 이 도구는 기타 매출에 자진발급분이 다시 들어간 경우를 찾아 제외합니다.</p></details>
+
+    <details class="faq"><summary>계산서를 발행한 거래를 카드로도 받았다면 어떻게 적나요?</summary><p>별지 제19호서식 작성방법 3에 따라 계산서발행금액과 신용카드·현금영수증·기타 매출이 중복되는 경우에는 계산서발행금액에만 적습니다. 이 도구는 같은 거래처·금액이 계산서와 카드·현금영수증 매출에 모두 있으면 「계산서·카드 중복 계상」으로 표시합니다.</p></details>
+
+    <details class="faq"><summary>업종별 수입금액 검토표는 누가 내야 하나요?</summary><p>의료업자(병·의원·한의원), 동물병원(수의사), 학원, 주택임대, 대부업, 연예인, 주택신축판매·부동산매매업자, 성형외과·안과·치과·피부과·한방 병·의원 등이 수입금액 검토표·검토부표를 제출합니다. 2026년 귀속 신고분부터는 1인미디어콘텐츠창작자(유튜버 등)도 수입금액 검토표 제출 대상에 포함되었습니다(2025년 11월 「소득세 사무처리규정」 개정 행정예고).</p></details>
+
+    <details class="faq"><summary>과세와 면세를 같이 하는데 어떻게 하나요?</summary><p>부가가치세 신고 때 면세 수입금액을 함께 신고했다면 면세사업에 대한 사업장현황신고를 한 것으로 봅니다(소득세법 §78①2 단서). 다만 면세 신고 수입금액 자체는 실제와 맞아야 하며, 과세 매출(예: 미용 목적 성형수술, 일반의약품 판매, 건강기능식품 판매)은 면세 수입금액에서 빼야 합니다. 이 도구는 장부의 과세 매출을 자동으로 분리합니다.</p></details>
+
+    <details class="faq"><summary>올린 파일과 사업장 정보는 어디로 전송되나요?</summary><p>어디에도 전송되지 않습니다. 파일은 브라우저 탭 안에서만 읽고 계산하며, 주민등록번호·생년월일·성명 등 민감 열은 읽는 즉시 버리고 셀 안에 섞인 주민등록번호도 마스킹합니다. F12 개발자 도구의 Network 탭에서 파일을 올리고 대조하는 동안 파일 데이터를 싣는 요청이 0건인지 직접 확인할 수 있습니다.</p></details>
+
+    <details class="faq"><summary>이 결과를 그대로 신고해도 되나요?</summary><p>아닙니다. 이 도구는 대조·검증과 초안 작성을 돕는 참고 도구이며 신고 대행·세무 자문이 아닙니다. 업종코드, 수입금액 검토표, 가산세 적용 여부는 홈택스 신고 화면·관할 세무서·세무대리인과 최종 확인하세요.</p></details>
+  </section>
+
+  <!-- ═══════════════ 출처 ═══════════════ -->
+  <section id="sources" class="card sources">
+    <h2>근거 자료 (1차 출처)</h2>
+    <ul>
+      <li>소득세법 제78조(사업장 현황신고) — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?efYd=20261119&amp;joNo=007800&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" rel="noopener nofollow" target="_blank">국가법령정보센터</a></li>
+      <li>소득세법 시행령 제141조(사업장 현황신고 및 조사확인) — <a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=014100&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&amp;mode=11" rel="noopener nofollow" target="_blank">국가법령정보센터</a></li>
+      <li>소득세법 시행규칙 별지 제19호서식(사업장현황신고서) — <a href="https://www.law.go.kr/LSW/flDownload.do?flSeq=164443527" rel="noopener nofollow" target="_blank">law.go.kr 서식 원문</a></li>
+      <li>소득세법 제81조의3(사업장 현황신고 불성실 가산세) · 시행령 제147조의2 — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=008103&amp;lsClsCd=L&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" rel="noopener nofollow" target="_blank">국가법령정보센터</a></li>
+      <li>소득세법 제81조의10(계산서 등 제출 불성실 가산세) · 시행령 제147조의6 — <a href="https://law.go.kr/LSW/lsLinkProc.do?joNo=008110&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" rel="noopener nofollow" target="_blank">국가법령정보센터</a></li>
+      <li>소득세법 제81조의8(사업용계좌 신고·사용 불성실 가산세) — <a href="https://www.law.go.kr/LSW/lsLinkProc.do?joNo=008108&amp;lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&amp;mode=11" rel="noopener nofollow" target="_blank">국가법령정보센터</a></li>
+      <li>소득세법 시행령 제211조의2(전자계산서의 발급 등) — <a href="https://govbrief.kr/scan/003956/211%EC%9D%982/" rel="noopener nofollow" target="_blank">조문 요약</a> · 국세청 「발급방법 및 발급절차」 <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7792&amp;mi=2462" rel="noopener nofollow" target="_blank">nts.go.kr</a></li>
+      <li>국세청 「사업장현황신고 개요」(신고 대상·기한·가산세) — <a href="https://www.nts.go.kr/nts/cm/cntnts/cntntsView.do?cntntsId=7699" rel="noopener nofollow" target="_blank">nts.go.kr</a></li>
+      <li>국세청 보도참고자료 「2월 10일(화)까지 면세사업자 사업장 현황신고 하세요」(2026-01-19) — <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=&amp;nttSn=1348061" rel="noopener nofollow" target="_blank">nts.go.kr</a></li>
+      <li>국세청 「2026년부터 달라지는 현금영수증 의무발행업종」(2025-12-19 보도자료) — <a href="https://j.nts.go.kr/comm/nttFileDownload.do?fileKey=5fb35127cfbc48b743d4a71d817f4924" rel="noopener nofollow" target="_blank">nts.go.kr</a></li>
+      <li>국세청 상담 Q&amp;A 「사업용계좌」 (업종별 기준금액·가산세) — <a href="https://call.nts.go.kr/call/qna/selectQnaInfo.do?ctgId=CTG11781&amp;mi=1441" rel="noopener nofollow" target="_blank">call.nts.go.kr</a></li>
+      <li>국세청 동영상 「주택임대업 사업장 현황신고 방법」·「학원업 사업장 현황신고」 — <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2286&amp;nttSn=1339676" rel="noopener nofollow" target="_blank">주택임대</a> · <a href="https://www.nts.go.kr/nts/na/ntt/selectNttInfo.do?mi=2286&amp;nttSn=1347986" rel="noopener nofollow" target="_blank">학원</a></li>
+      <li>학원사업자 수입금액 검토표(별지 제19호의5서식) — <a href="https://www.law.go.kr/flDownload.do?bylClsCd=110202&amp;flSeq=164443557&amp;gubun=" rel="noopener nofollow" target="_blank">law.go.kr 서식 원문</a></li>
+      <li>소득세법 시행령 제133조(성실신고확인서 제출 — 업종별 기준금액) — <a href="https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1032232359" rel="noopener nofollow" target="_blank">국가법령정보센터</a></li>
+      <li>「유튜버, 내년부터 외화수입·후원금 등 기재한 수입금액 검토표 제출해야」(2025-11-24) — <a href="https://www.taxtimes.co.kr/news/article.html?no=272517" rel="noopener nofollow" target="_blank">세정신문</a></li>
+      <li>실무 해설: 수호세무회계 「사업장현황신고 기한 2027년 2월 10일」·세무회계 머니트리·이룡권 세무사 — <a href="https://suhotax.com/guide/business-status-report/" rel="noopener nofollow" target="_blank">suhotax.com</a> · <a href="https://taxmoneytree.com/column-business-status-report.html" rel="noopener nofollow" target="_blank">taxmoneytree.com</a> · <a href="https://rgleetax.co.kr/business-status-report" rel="noopener nofollow" target="_blank">rgleetax.co.kr</a></li>
+    </ul>
+    <p class="hint">이 도구는 무료 참고 도구이며 세무 대리·자문이 아닙니다. 세법·서식·가산세는 개정될 수 있으므로 신고 전에 국가법령정보센터·홈택스 원문과 관할 세무서 안내를 확인하세요.</p>
+  </section>
+
+<details class="basis">
+  <summary>기준·범위와 반영하지 않은 것 — v1, 2026년 12월 19일</summary>
+  <ul>
+    <li><strong>기준일:</strong> 2026-12-19. 2026년 귀속 사업장현황신고 기한 2027-02-10(수), 계산서합계표 제출 기한 같은 날(소득세법 §163⑤, 시행령 §212①).</li>
+    <li><strong>대조 범위:</strong> ① 신용카드 매출 ② 현금영수증 매출(자진발급 포함) ③ 전자계산서 매출 ④ 매입 전자계산서 ⑤ 매입 전자세금계산서. 참고로 기타 매출(현금·계좌이체)과 매입 카드·현금영수증은 장부 합계만 표시합니다.</li>
+    <li><strong>원인 태그:</strong> 연말 카드 매출 이월(carryover) · 승인·입금 시차(date_shift) · 금액 불일치(amount_diff) · 장부 누락 의심(ledger_missing) · 홈택스 자료 누락 의심(hometax_missing) · 종이계산서(paper_invoice) · 과세·면세 겸영 혼입(taxable_mix) · 현금영수증 자진발급분 중복(cash_dup) · 계산서·카드 중복 계상(invoice_dup) · 수입금액 제외(excluded) · 과세기간 외(out_of_period).</li>
+    <li><strong>신고서 초안:</strong> 별지 제19호서식 ① 수입금액 명세 ② 수입금액 구성 명세 ③ 적격증명 수취금액. 홈택스 우선 초안은 카드·현금영수증·전자계산서는 홈택스 합계, 종이계산서(전자 외)·현금·계좌이체는 장부 보완, 과세 매출과 자진발급분 중복 계상은 제외합니다. 장부 기준 초안은 자체 매출장 금액을 그대로 씁니다.</li>
+    <li><strong>가산세:</strong> §81조의3 현황신고 불성실 0.5%(의료업·수의업·약국만) · §81조의10 계산서합계표 0.5%/0.3%(소규모사업자 제외) · §81조의8 사업용계좌 미사용 0.2% · §81조의9 현금영수증 미발급 20%. 금액은 입력값 기준 추정이며, 실제 부과는 관할 세무서가 정합니다.</li>
+    <li><strong>반영하지 않은 것:</strong> 국민건강보험공단 요양급여·자동차보험·산재보험 자료 대조, 수입금액 검토표 자체 작성(의료업·학원·주택임대 등), 종합소득세·부가가치세 세액 계산, 간주임대료 계산, 홈택스 자동 제출, 개별 업종의 감면·면제 판단.</li>
+    <li><strong>개인정보:</strong> 주민등록번호·생년월일·성명·연락처·주소 열은 읽는 즉시 버리고, 다른 셀에 섞인 주민등록번호는 앞 6자리만 남기고 마스킹합니다. 파일 내용은 어느 서버로도 전송·저장되지 않습니다.</li>
+    <li><strong>개정 주의:</strong> 업종별 검토표 서식 번호(별지 제19호의2~7)와 검토표 제출 대상, 전자계산서 의무발급 의무기간 운영은 개정될 수 있으므로 신고 전에 국가법령정보센터·홈택스 원문과 관할 세무서 안내를 확인하세요.</li>
+    <li><strong>한계:</strong> 금액은 원 단위 정수로 다루며, 매칭은 같은 금액·날짜(±31일) → 같은 거래처·금액 차이 → 나머지 순서입니다. 월별 합계 행처럼 여러 건을 합친 자료는 개별 전표 단위로는 맞추지 않습니다.</li>
+  </ul>
+</details>
+
+<footer class="site">
+  <div class="wrap">
+    <p>면세사업자 사업장현황신고 대조·검증기 · 2026년 귀속 · 브라우저에서만 계산 — 가입 없음, 업로드 없음.</p>
+    <p><a href="https://loodatools.com/">Looda Tools 전체 툴</a> · <a href="https://loodatools.com/life-calc/">생활계산기 허브</a> · <a href="https://loodatools.com/about/">소개</a> · <a href="https://loodatools.com/contact/">문의</a> · <a href="https://loodatools.com/privacy/">개인정보처리방침</a></p>
+  </div>
+</footer>
+
+<details class="updatelog">
+  <summary>업데이트 기록 — v1.0, 2026-12-19</summary>
+  <ul>
+    <li><strong>v1.0 · 2026-12-19</strong> — 첫 공개: 자체 장부 CSV·XLSX와 홈택스 자료 5종 자동 판별·열 매핑, 항목별 대조표, 차액 원인 자동 태그, 별지 제19호서식 ①②③ 신고서 초안과 계산서합계표 초안, 가산세 위험 계산, CSV·인쇄 PDF 내보내기. 100% 브라우저 로컬 처리.</li>
+  </ul>
+</details>
+
+<div id="stickyBar" class="stickybar" role="status" aria-live="polite" hidden>
+  <div class="sticky-l1"><span class="sticky-k" id="stickyTitle">장부 − 홈택스</span><span class="sticky-v" id="stickyValue">—</span></div>
+  <div class="sticky-l2"><span id="stickySub">샘플을 불러오면 결과가 표시됩니다</span><button id="stickyGo" class="btn small primary" type="button">대조 결과 →</button></div>
+</div>
+
+<script src="vendor/xlsx.full.min.js?v=20261219a"></script>
+<script src="census-parser.js?v=20261219a"></script>
+<script src="engine.js?v=20261219a"></script>
+<script src="sample-data.js?v=20261219a"></script>
+<script src="app.js?v=20261219a"></script>
+<!-- looda:cfg -->
+<script>window.LOODA_PAGE={"key":"exempt-biz-status-check","name":"면세사업자 사업장현황신고 대조·검증기","group":"한국 세금"};</script>
+<script src="/assets/looda-ux.js?v=20261218d" defer></script>
+<!-- /looda:cfg -->
+</body>
+</html>
