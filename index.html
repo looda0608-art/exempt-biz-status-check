@@ -241,7 +241,7 @@ max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:
   <section class="hero">
     <p class="eyebrow">면세사업자 사업장현황신고 · 2026년 귀속 · 2027년 2월 10일(수) 마감 · 전부 브라우저에서</p>
     <h1>면세사업자 사업장현황신고 대조 검증기 — 장부·홈택스 자동 대사로 누락·차액 점검, 신고서 초안까지</h1>
-    <p class="lede"><strong>핵심만:</strong> 자체 매출·매입 장부(CSV·XLSX)와 홈택스의 <strong>신용카드 매출·현금영수증·전자계산서</strong> 자료를 올리면, 항목별 차액과 누락 의심, 차액 원인, 가산세 위험, <strong>별지 제19호서식 사업장현황신고서 초안</strong>까지 브라우저에서 바로 대조합니다.</p>
+    <p class="lede"><strong>핵심만:</strong> 자체 장부(CSV·XLSX)와 홈택스의 <strong>신용카드 매출·현금영수증·전자계산서</strong>를 올리면 <strong>차액·누락 의심·원인 태그와 별지 제19호서식 신고서 초안</strong>이 바로 나옵니다. 2026년 귀속 신고는 2027년 2월 10일(수)까지입니다.</p>
     <div class="hero-cta">
       <button id="btnSampleHero" class="btn cta cta-lg" type="button">샘플 장부·홈택스 자료 1클릭 체험</button>
       <span class="hero-cta-note">가상의 한의원 1년 치 예시 · 가입 없음 · 파일은 이 브라우저 밖으로 나가지 않습니다</span>
@@ -250,7 +250,6 @@ max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:
       <span class="badge deadline">2026년 귀속 신고기한 2027-02-10(수)</span>
       <span class="badge">별지 제19호서식 ①②③ 초안</span>
       <span class="badge">소득세법 §78 · §81조의3 · §81조의10</span>
-      <span class="badge">로그인 없음 · 서버 전송 0건</span>
     </div>
     <p class="privacy-banner" id="privacyBanner"><strong>100% 브라우저 로컬 처리 — 서버 전송 0건 (F12 Network 탭으로 직접 확인 가능).</strong> 올린 장부·홈택스 파일은 이 탭 밖으로 나가지 않으며, 주민등록번호·생년월일 열은 읽는 즉시 버립니다.</p>
   </section>
@@ -258,12 +257,17 @@ max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:
 <div class="ad-slot" data-ad-slot="top" hidden aria-label="Advertisement"></div>
 
   <div class="tabbar" role="tablist" aria-label="작업 단계">
-    <button class="tabbtn" id="tab-data" type="button" role="tab" aria-selected="true" aria-controls="panel-data" data-tab="data"><span>1 · 자료 불러오기</span><span class="t-sub">장부 · 홈택스 5종 · 샘플</span></button>
-    <button class="tabbtn" id="tab-biz" type="button" role="tab" aria-selected="false" aria-controls="panel-biz" data-tab="biz" tabindex="-1"><span>2 · 사업장 정보</span><span class="t-sub">업종 · 가산세 설정</span></button>
-    <button class="tabbtn" id="tab-recon" type="button" role="tab" aria-selected="false" aria-controls="panel-recon" data-tab="recon" tabindex="-1"><span>3 · 대조 결과</span><span class="t-sub" id="tabReconBadge">항목별 차액</span></button>
-    <button class="tabbtn" id="tab-missing" type="button" role="tab" aria-selected="false" aria-controls="panel-missing" data-tab="missing" tabindex="-1"><span>4 · 누락 의심</span><span class="t-sub">원인 태그 · 조치</span></button>
-    <button class="tabbtn" id="tab-draft" type="button" role="tab" aria-selected="false" aria-controls="panel-draft" data-tab="draft" tabindex="-1"><span>5 · 신고서 초안</span><span class="t-sub">별지 제19호서식 ①②③</span></button>
-    <button class="tabbtn" id="tab-export" type="button" role="tab" aria-selected="false" aria-controls="panel-export" data-tab="export" tabindex="-1"><span>6 · 내보내기</span><span class="t-sub">CSV · 인쇄 PDF</span></button>
+    <button class="tabbtn" id="tab-data" type="button" role="tab" aria-selected="true" aria-controls="panel-data" data-tab="data"><span>1 자료</span><span class="t-sub">장부·홈택스·샘플</span></button>
+    <button class="tabbtn" id="tab-biz" type="button" role="tab" aria-selected="false" aria-controls="panel-biz" data-tab="biz" tabindex="-1"><span>2 사업장</span><span class="t-sub">업종·가산세 설정</span></button>
+    <button class="tabbtn" id="tab-recon" type="button" role="tab" aria-selected="false" aria-controls="panel-recon" data-tab="recon" tabindex="-1"><span>3 대조 결과</span><span class="t-sub" id="tabReconBadge">항목별 차액</span></button>
+    <button class="tabbtn" id="tab-missing" type="button" role="tab" aria-selected="false" aria-controls="panel-missing" data-tab="missing" tabindex="-1"><span>4 누락 의심</span><span class="t-sub">원인 태그·조치</span></button>
+    <button class="tabbtn" id="tab-draft" type="button" role="tab" aria-selected="false" aria-controls="panel-draft" data-tab="draft" tabindex="-1"><span>5 초안</span><span class="t-sub">별지 제19호서식 ①②③</span></button>
+    <button class="tabbtn" id="tab-export" type="button" role="tab" aria-selected="false" aria-controls="panel-export" data-tab="export" tabindex="-1"><span>6 저장</span><span class="t-sub">CSV·인쇄 PDF</span></button>
+  </div>
+
+  <div id="sampleBanner" class="samplebanner" hidden role="status">
+    <span>가상의 한의원 <strong>예시 데이터</strong>가 적용 중입니다 — 실제 사업장 자료가 아닙니다.</span>
+    <button id="btnSampleToData" class="btn small" type="button">내 파일로 바꾸기</button>
   </div>
 
   <div id="workbench">
@@ -434,6 +438,7 @@ max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:
         </select>
       </div>
     </div>
+    <p id="draftSummary" class="statusline draftsummary"></p>
     <div id="draftChecks"></div>
     <div id="draftTables"></div>
     <div id="scheduleTables"></div>

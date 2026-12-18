@@ -20,6 +20,7 @@
       cashMissedAmount: 0, underReportAmount: ''
     },
     activeTab: 'data',
+    isSample: false,
     basis: 'hometax',
     diffOnly: false,
     problemFilter: 'all',
@@ -83,6 +84,7 @@
     var type = typeOverride || detected || 'ledger';
     var ds = buildDataset(name || ('자료 ' + state.nextId), type, table, source);
     state.datasets.push(ds);
+    if (source !== 'sample') state.isSample = false;
     return ds;
   }
 
@@ -120,6 +122,7 @@
             var detected = ER.detectType(table.headers, name);
             var type = state.pendingType || detected || 'ledger';
             state.datasets.push(buildDataset(sheetName, type, table, 'file'));
+            state.isSample = false;
             added++;
           });
           if (!added) flashStatus(name + ': 시트에서 읽을 데이터를 찾지 못했습니다.');
@@ -162,6 +165,7 @@
     state.diffOnly = false;
     syncBusinessInputs();
     state.loaded = true;
+    state.isSample = true;
     flashStatus('샘플 자료 6개(자체 장부 1 · 홈택스 5)를 불러왔습니다 — 가상의 사업장·가상 금액입니다.');
     recomputeAndRender();
     switchTab('recon');
@@ -348,10 +352,14 @@
     var box = $('#tiles'); clear(box);
     var t = r.totals;
     var hasExt = r.provided.card || r.provided.cash || r.provided.salesInvoice;
+    var otherCat = r.categories.filter(function (c) { return c.key === 'other'; })[0];
+    var otherAmt = otherCat ? otherCat.ledger : 0;
+    var diffNote = !hasExt ? '홈택스 자료를 불러오면 계산됩니다' : ((t.reconDiff === 0 ? '장부와 홈택스가 일치' : (t.reconDiff > 0 ? '장부가 더 큼 — 홈택스 자료 누락 의심' : '홈택스가 더 큼 — 장부 누락 의심')) +
+      (otherAmt ? ' · 대조 대상 3범주(카드·현금영수증·계산서) 기준 — 기타 매출 ' + won(otherAmt) + ' 제외' : ''));
     var tiles = [
       { k: '장부 면세 매출', v: won(t.ledgerSales), s: '카드·현금영수증·계산서·기타(과세 매출 제외)', cls: '' },
       { k: '홈택스 자료 합계', v: hasExt ? won(t.extSales) : '—', s: '신용카드 + 현금영수증 + 전자계산서', cls: '' },
-      { k: '대조 차액 (장부 − 홈택스)', v: hasExt ? won(t.reconDiff) : '—', s: !hasExt ? '홈택스 자료를 불러오면 계산됩니다' : (t.reconDiff === 0 ? '장부와 홈택스가 일치' : (t.reconDiff > 0 ? '장부가 더 큼 — 홈택스 자료 누락 의심' : '홈택스가 더 큼 — 장부 누락 의심')), cls: hasExt ? (t.reconDiff === 0 ? 'pass' : 'fail') : 'na' },
+      { k: '대조 차액 (장부 − 홈택스)', v: hasExt ? won(t.reconDiff) : '—', s: diffNote, cls: hasExt ? (t.reconDiff === 0 ? 'pass' : 'fail') : 'na' },
       { k: '원인 태그', v: r.problems.length + '건', s: '누락 의심 · 차액 · 중복 계상', cls: r.problems.length ? 'fail' : 'pass' }
     ];
     tiles.forEach(function (x) {
@@ -485,6 +493,11 @@
 
   function renderDraft(r) {
     var d = r.drafts[state.basis] || r.drafts[r.defaultBasis];
+    var summary = $('#draftSummary');
+    if (summary) {
+      summary.textContent = '예상 가산세 합계 ' + won(r.riskTotal) + '원 · 초안 ② 합계 ' + won(d.table2.total) + '원 (' +
+        (d.basis === 'hometax' ? '홈택스 우선' : '장부 기준') + ') · 홈택스 우선과 장부 기준 차이 ' + won(r.totals.draftDiff) + '원';
+    }
     var box = $('#draftTables'); clear(box);
 
     box.appendChild(tableBlock('① 수입금액(매출액) 명세 — 별지 제19호서식', [
@@ -611,6 +624,8 @@
       renderSticky(null);
     }
     var hasData = state.datasets.length > 0;
+    var sb = $('#sampleBanner');
+    if (sb) sb.hidden = !(state.isSample && hasData);
     var counts = { recon: r ? r.problems.length : 0 };
     var badge = $('#tabReconBadge');
     if (badge) badge.textContent = hasData ? (r ? r.problems.length + '건' : '') : '';
@@ -635,6 +650,7 @@
     $('#dsType').addEventListener('change', function () { state.pendingType = $('#dsType').value || null; });
     $('#btnSampleHero').addEventListener('click', loadSample);
     $('#btnSample').addEventListener('click', loadSample);
+    $('#btnSampleToData').addEventListener('click', function () { switchTab('data'); var dz = $('#dropZone'); if (dz && dz.scrollIntoView) dz.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     $('#btnChooseFile').addEventListener('click', function () { $('#fileInput').click(); });
     $('#fileInput').addEventListener('change', function (ev) {
       Array.prototype.forEach.call(ev.target.files || [], readFile);

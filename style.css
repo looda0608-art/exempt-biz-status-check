@@ -209,3 +209,7 @@ footer.site p{margin:4px 0}
 #draftBasis{width:auto;max-width:100%;min-width:0}
 .card-head .btns{max-width:100%}
 @media (max-width:640px){.card-head .btns{width:100%}.card-head .btns label{flex:0 0 auto}}
+
+.samplebanner{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;margin:0 0 10px;padding:9px 12px;border:1px solid #5b4a1c;border-radius:12px;background:rgba(180,130,30,.12);font-size:13px;line-height:1.45}
+.samplebanner[hidden]{display:none!important}
+.draftsummary{font-weight:700;color:#e7eef8;margin:0 0 8px}
